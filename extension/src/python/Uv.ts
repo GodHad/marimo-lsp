@@ -299,6 +299,7 @@ export class Uv extends Effect.Service<Uv>()("Uv", {
       addProject(options: {
         directory: string;
         packages: ReadonlyArray<string>;
+        dependencyGroup?: string;
       }) {
         const args = [
           "add",
@@ -306,6 +307,9 @@ export class Uv extends Effect.Service<Uv>()("Uv", {
           "--directory",
           options.directory,
         ];
+        if (options.dependencyGroup) {
+          args.push("--group", options.dependencyGroup);
+        }
         return uv({ args }).pipe(
           Effect.catchTag(
             "UvUnknownError",

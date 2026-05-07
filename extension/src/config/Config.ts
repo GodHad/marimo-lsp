@@ -18,6 +18,7 @@ export class Config extends Effect.Service<Config>()("Config", {
           path: Effect.succeed(Option.none<string>()),
           enabled: Effect.succeed(false),
         },
+        installDependencyGroup: Effect.succeed(Option.none<string>()),
         ruff: {
           path: Effect.succeed(Option.none<string>()),
         },
@@ -50,6 +51,16 @@ export class Config extends Effect.Service<Config>()("Config", {
             (config) => !config.get("disableUvIntegration", false),
           );
         },
+      },
+      get installDependencyGroup() {
+        return Effect.map(
+          code.value.workspace.getConfiguration("marimo"),
+          (config) =>
+            Option.fromNullable(config.get<string>("installDependencyGroup")).pipe(
+              Option.map((group) => group.trim()),
+              Option.filter((group) => group.length > 0),
+            ),
+        );
       },
       ruff: {
         get path() {

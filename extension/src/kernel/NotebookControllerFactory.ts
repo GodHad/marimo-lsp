@@ -199,8 +199,11 @@ export class NotebookControllerFactory extends Effect.Service<NotebookController
                           ? `${d.package}>=${semver.format(d.requiredVersion)}`
                           : d.package,
                       );
+                      const dependencyGroup =
+                        yield* config.installDependencyGroup;
                       yield* installPackages(packages, {
                         venvPath: venv.value,
+                        dependencyGroup: Option.getOrUndefined(dependencyGroup),
                       }).pipe(
                         Effect.provideService(VsCode, code),
                         Effect.provideService(Uv, uv),

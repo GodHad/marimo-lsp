@@ -11,6 +11,7 @@ export function installPackages(
   packages: ReadonlyArray<string>,
   options: {
     venvPath: string;
+    dependencyGroup?: string;
   },
 ): Effect.Effect<void, never, Uv | VsCode>;
 export function installPackages(
@@ -24,6 +25,7 @@ export function installPackages(
   options: {
     script?: MarimoNotebookDocument;
     venvPath?: string;
+    dependencyGroup?: string;
   },
 ): Effect.Effect<void, never, Uv | VsCode> {
   return Effect.gen(function* () {
@@ -43,7 +45,11 @@ export function installPackages(
 
           if (options.venvPath) {
             const venvPath = options.venvPath;
-            yield* uv.addProject({ directory: venvPath, packages }).pipe(
+            yield* uv.addProject({
+              directory: venvPath,
+              packages,
+              dependencyGroup: options.dependencyGroup,
+            }).pipe(
               Effect.catchTag(
                 "UvMissingPyProjectError",
                 Effect.fn(function* () {

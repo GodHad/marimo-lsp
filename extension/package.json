@@ -89,6 +89,12 @@
           "markdownDescription": "Disable uv integration features such as automatic package installation prompts.",
           "scope": "resource"
         },
+        "marimo.installDependencyGroup": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Dependency group to use when installing or updating marimo with uv. Leave empty to install marimo as a production dependency; set to `dev` to install it as a development dependency.",
+          "scope": "resource"
+        },
         "marimo.telemetry": {
           "type": "boolean",
           "default": true,
